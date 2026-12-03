@@ -13,7 +13,7 @@ module DefraRuby
           headers: { accept: :json }
         )
 
-        JSON.parse(response.body)
+        { body: JSON.parse(response.body), cookies: response.cookies }
       end
 
       # rubocop:disable-next Naming/PredicateMethod
@@ -39,7 +39,11 @@ module DefraRuby
       private
 
       def send_request(method:, path:, accept:, payload: nil, params: nil)
-        headers = { accept: accept, authorization: "Bearer #{DefraRuby::Padlock::AccessToken.fetch}" }
+        headers = {
+          accept: accept,
+          authorization: "Bearer #{DefraRuby::Padlock::AccessToken.fetch}",
+          cookies: DefraRuby::Padlock::AccessToken.cookies
+        }
         headers[:content_type] = :json if payload
         # rest-client takes the query string parameters from the :params header
         headers[:params] = params if params

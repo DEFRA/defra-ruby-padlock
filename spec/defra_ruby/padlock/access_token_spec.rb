@@ -26,6 +26,22 @@ RSpec.describe DefraRuby::Padlock::AccessToken do
       expect(described_class.fetch).to eq("test-access-token")
     end
 
+    context "when the token comes with a gateway affinity cookie" do
+      before do
+        stub_request(:post, token_url).to_return(
+          status: 200,
+          body: file_fixture("access_token_response.json"),
+          headers: { "Set-Cookie" => "gateway_aff=test-gateway-node; Path=/" }
+        )
+      end
+
+      it "keeps the cookie" do
+        described_class.fetch
+
+        expect(described_class.cookies).to eq("gateway_aff" => "test-gateway-node")
+      end
+    end
+
     context "when a token has already been fetched" do
       before { described_class.fetch }
 
