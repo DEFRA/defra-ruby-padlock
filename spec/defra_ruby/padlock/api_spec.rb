@@ -38,6 +38,18 @@ RSpec.describe DefraRuby::Padlock::API do
       expect(api.initiate_payment(body)).to be(true)
     end
 
+    context "when the token came with a gateway affinity cookie" do
+      before do
+        allow(DefraRuby::Padlock::AccessToken).to receive(:cookies).and_return("gateway_aff" => "test-gateway-node")
+      end
+
+      it "sends the cookie back" do
+        api.initiate_payment(body)
+
+        expect(a_request(:post, url).with(headers: { "Cookie" => "gateway_aff=test-gateway-node" })).to have_been_made.once
+      end
+    end
+
     context "when the request fails" do
       before do
         # The real Padlock error format is not known, so this body is synthetic

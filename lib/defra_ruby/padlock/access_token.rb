@@ -12,6 +12,13 @@ module DefraRuby
           cached[:token]
         end
 
+        # Padlock's gateway sets an affinity cookie (gateway_aff) with the token. A token is only
+        # accepted by the gateway node that issued it, so requests made with the token must send
+        # these cookies back, or they get a random 403.
+        def cookies
+          @cached ? @cached[:cookies] : {}
+        end
+
         def reset
           @cached = nil
         end
@@ -22,8 +29,13 @@ module DefraRuby
         def request_token
           requested_at = Time.now
           response = DefraRuby::Padlock::API.new.access_token
+          body = response[:body]
 
-          @cached = { token: response["access_token"], expires_at: requested_at + response["expires_in"] }
+          @cached = {
+            token: body["access_token"],
+            cookies: response[:cookies],
+            expires_at: requested_at + body["expires_in"]
+          }
         end
       end
     end
