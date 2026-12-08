@@ -9,7 +9,7 @@ module DefraRuby
         {
           userId: user_id,
           lockInterface: DefraRuby::Padlock.configuration.lock_interface,
-          checkUserReadyForPayment: false,
+          checkUserReadyForPayment: true,
           validateCardInformation: true,
           padlockData: {
             transactionAmount: { value: amount_in_pounds(amount), readonly: true },

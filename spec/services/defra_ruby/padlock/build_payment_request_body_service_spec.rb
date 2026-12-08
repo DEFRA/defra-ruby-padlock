@@ -17,7 +17,7 @@ RSpec.describe DefraRuby::Padlock::BuildPaymentRequestBodyService do
       {
         userId: 123_456,
         lockInterface: "WEXTest",
-        checkUserReadyForPayment: false,
+        checkUserReadyForPayment: true,
         validateCardInformation: true,
         padlockData: {
           transactionAmount: { value: "15.67", readonly: true },
