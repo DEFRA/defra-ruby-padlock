@@ -61,9 +61,11 @@ module DefraRuby
           method: method, url: "#{configuration.padlock_url}#{path}", max_redirects: 0, **
         )
       rescue RestClient::Exception => e
-        raise ApiError,
-              "Error sending request to Padlock (#{method.to_s.upcase} #{path}): #{e.message}, " \
-              "response body: #{e.response&.body}"
+        raise ApiError.new(
+          "Error sending request to Padlock (#{method.to_s.upcase} #{path}): #{e.message}, " \
+          "response body: #{e.response&.body}",
+          status: e.http_code
+        )
       end
 
       def configuration

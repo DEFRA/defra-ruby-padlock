@@ -97,7 +97,7 @@ body = DefraRuby::Padlock::BuildPaymentRequestBodyService.run(
 {
   userId: 123456,
   lockInterface: "WEXTest",
-  checkUserReadyForPayment: false,
+  checkUserReadyForPayment: true,
   validateCardInformation: true,
   padlockData: {
     transactionAmount: { value: "15.67", readonly: true },
@@ -154,6 +154,8 @@ DefraRuby::Padlock::PaymentDetailsService.run(payment_id: "testpaymentid00000000
 HTTP error responses and timeouts from Padlock are raised as DefraRuby::Padlock::ApiError. So are redirects: the gem does not follow them, so that your credentials and access token are never sent to another address.
 
 The message includes the HTTP method and endpoint path. For an HTTP error it also includes the status and Padlock's response body, verbatim; for a timeout there is no status or body. The gem leaves the outgoing headers, query parameters and request body out of the message.
+
+The error's `status` is the HTTP status code Padlock responded with, or `nil` for a timeout. For example, `InitiatePayment` responds with 404 when the agent is not on a call in Storm DTA (with `checkUserReadyForPayment: true`, which the gem sends).
 
 Because the response body is passed through as Padlock sent it, check what it contains before writing the message somewhere others can read it. Here's an example of how you can handle errors:
 

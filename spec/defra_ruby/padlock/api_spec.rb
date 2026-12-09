@@ -70,14 +70,28 @@ RSpec.describe DefraRuby::Padlock::API do
       it "leaves the request body and the access token out of the error message" do
         expect(error.message).not_to match(/secret-one-time-token|test-access-token/)
       end
+
+      it "gives the HTTP status on the error" do
+        expect(error.status).to eq(400)
+      end
     end
 
     context "when the request times out" do
       before { stub_request(:post, url).to_timeout }
 
+      let(:error) do
+        api.initiate_payment(body)
+      rescue DefraRuby::Padlock::ApiError => e
+        e
+      end
+
       it "raises an error with the method and the path" do
         expect { api.initiate_payment(body) }
           .to raise_error(DefraRuby::Padlock::ApiError, %r{POST /InitiatePayment.*Timed out})
+      end
+
+      it "gives no HTTP status on the error" do
+        expect(error).to have_attributes(class: DefraRuby::Padlock::ApiError, status: nil)
       end
     end
   end
