@@ -4,7 +4,7 @@ RSpec.describe DefraRuby::Padlock::API do
   subject(:api) { described_class.new }
 
   before do
-    allow(DefraRuby::Padlock::AccessToken).to receive(:fetch).and_return("test-access-token")
+    allow(DefraRuby::Padlock::AccessToken).to receive(:fetch).and_return(token: "test-access-token", cookies: {})
   end
 
   describe "#initiate_payment" do
@@ -40,7 +40,8 @@ RSpec.describe DefraRuby::Padlock::API do
 
     context "when the token came with a gateway affinity cookie" do
       before do
-        allow(DefraRuby::Padlock::AccessToken).to receive(:cookies).and_return("gateway_aff" => "test-gateway-node")
+        allow(DefraRuby::Padlock::AccessToken)
+          .to receive(:fetch).and_return(token: "test-access-token", cookies: { "gateway_aff" => "test-gateway-node" })
       end
 
       it "sends the cookie back" do

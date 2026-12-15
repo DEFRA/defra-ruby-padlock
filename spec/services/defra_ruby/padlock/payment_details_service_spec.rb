@@ -5,7 +5,7 @@ RSpec.describe DefraRuby::Padlock::PaymentDetailsService do
     subject(:response) { described_class.run(payment_id: "testpaymentid0000000000002") }
 
     before do
-      allow(DefraRuby::Padlock::AccessToken).to receive(:fetch).and_return("test-access-token")
+      allow(DefraRuby::Padlock::AccessToken).to receive(:fetch).and_return(token: "test-access-token", cookies: {})
 
       stub_request(:get, "https://apigateway.timeforstorm.com/StormWebServices/Payments/testpaymentid0000000000002")
         .to_return(status: 200, body: file_fixture("get_payment_response.json"))

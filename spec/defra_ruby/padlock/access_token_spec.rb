@@ -23,7 +23,7 @@ RSpec.describe DefraRuby::Padlock::AccessToken do
     end
 
     it "returns the access token" do
-      expect(described_class.fetch).to eq("test-access-token")
+      expect(described_class.fetch[:token]).to eq("test-access-token")
     end
 
     context "when the token comes with a gateway affinity cookie" do
@@ -35,10 +35,8 @@ RSpec.describe DefraRuby::Padlock::AccessToken do
         )
       end
 
-      it "keeps the cookie" do
-        described_class.fetch
-
-        expect(described_class.cookies).to eq("gateway_aff" => "test-gateway-node")
+      it "returns the cookie with the token" do
+        expect(described_class.fetch[:cookies]).to eq("gateway_aff" => "test-gateway-node")
       end
     end
 
@@ -52,7 +50,7 @@ RSpec.describe DefraRuby::Padlock::AccessToken do
       end
 
       it "returns the same token" do
-        expect(described_class.fetch).to eq("test-access-token")
+        expect(described_class.fetch[:token]).to eq("test-access-token")
       end
     end
 
@@ -60,7 +58,11 @@ RSpec.describe DefraRuby::Padlock::AccessToken do
       before do
         stub_request(:post, token_url).to_return(
           { status: 200, body: file_fixture("access_token_response.json") },
-          { status: 200, body: { access_token: "second-access-token", expires_in: 3600 }.to_json }
+          {
+            status: 200,
+            body: { access_token: "second-access-token", expires_in: 3600 }.to_json,
+            headers: { "Set-Cookie" => "gateway_aff=second-gateway-node; Path=/" }
+          }
         )
 
         described_class.fetch
@@ -74,7 +76,11 @@ RSpec.describe DefraRuby::Padlock::AccessToken do
       end
 
       it "returns the new token" do
-        expect(described_class.fetch).to eq("second-access-token")
+        expect(described_class.fetch[:token]).to eq("second-access-token")
+      end
+
+      it "returns the new token's cookie with it" do
+        expect(described_class.fetch[:cookies]).to eq("gateway_aff" => "second-gateway-node")
       end
     end
 

@@ -5,18 +5,17 @@ module DefraRuby
     # Holds the Padlock access token in memory and requests a new one once it has expired
     class AccessToken
       class << self
+        # Returns the token with the cookies that came with it, as { token:, cookies:, expires_at: }.
+        #
+        # Padlock's gateway sets an affinity cookie (gateway_aff) with the token. A token is only
+        # accepted by the gateway node that issued it, so requests made with the token must send
+        # these cookies back, or they get a random 403. Both come from one read of the cache, so a
+        # thread renewing the token at the same moment cannot pair this token with its cookies.
         def fetch
           cached = @cached
           cached = request_token if cached.nil? || Time.now >= cached[:expires_at]
 
-          cached[:token]
-        end
-
-        # Padlock's gateway sets an affinity cookie (gateway_aff) with the token. A token is only
-        # accepted by the gateway node that issued it, so requests made with the token must send
-        # these cookies back, or they get a random 403.
-        def cookies
-          @cached ? @cached[:cookies] : {}
+          cached
         end
 
         def reset

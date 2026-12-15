@@ -5,7 +5,7 @@ RSpec.describe DefraRuby::Padlock::UserDetailsService do
     subject(:response) { described_class.run(email: "test.agent@example.gov.uk") }
 
     before do
-      allow(DefraRuby::Padlock::AccessToken).to receive(:fetch).and_return("test-access-token")
+      allow(DefraRuby::Padlock::AccessToken).to receive(:fetch).and_return(token: "test-access-token", cookies: {})
 
       stub_request(:get, "https://apigateway.timeforstorm.com/StormWebServices/User")
         .with(query: { "username" => "test.agent@example.gov.uk" })
