@@ -164,9 +164,9 @@ RSpec.describe DefraRuby::Padlock::API do
 
     context "when the user is not known to Padlock" do
       before do
-        # Padlock's actual response for an unknown username, seen in manual testing
+        # Padlock's response for an unknown username, seen in manual testing
         stub_request(:get, url).with(query: query)
-                               .to_return(status: 403, body: file_fixture("get_user_forbidden_response.json"))
+                               .to_return(status: 404, body: file_fixture("get_user_not_found_response.json"))
       end
 
       let(:error) do
@@ -177,7 +177,7 @@ RSpec.describe DefraRuby::Padlock::API do
 
       it "raises an error with the status and the response body" do
         expect { api.get_user("test.agent+wex@example.gov.uk") }
-          .to raise_error(DefraRuby::Padlock::ApiError, %r{GET /User.*403 Forbidden.*"detail":"Forbidden"})
+          .to raise_error(DefraRuby::Padlock::ApiError, %r{GET /User.*404 Not Found.*"detail":"Not Found"})
       end
 
       it "leaves the email address and the access token out of the error message" do

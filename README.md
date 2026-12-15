@@ -19,10 +19,10 @@ Padlock takes card details during a Storm call and submits them to GOV.UK Pay. T
 
 ## Installation
 
-The gem is not published to RubyGems yet. Until it is, add it to your application's Gemfile from the GitHub repository, once that exists:
+Add this line to your application's Gemfile:
 
 ```ruby
-gem "defra_ruby_padlock", git: "https://github.com/DEFRA/defra-ruby-padlock"
+gem "defra_ruby_padlock"
 ```
 
 And then execute
@@ -78,7 +78,7 @@ user = DefraRuby::Padlock::UserDetailsService.run(email: "test.agent@example.gov
 user.user_id # => 123456
 ```
 
-The lookup is not case sensitive. For an email Padlock does not know it responds with HTTP 403, which is raised as a DefraRuby::Padlock::ApiError.
+The lookup is not case sensitive. For an email Padlock does not know it responds with HTTP 404, which is raised as a DefraRuby::Padlock::ApiError with `status` 404.
 
 ### Build Payment Request Body Service
 
