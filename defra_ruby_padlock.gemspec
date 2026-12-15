@@ -22,8 +22,6 @@ Gem::Specification.new do |spec|
 
   spec.require_paths = ["lib"]
 
-  spec.files = Dir.chdir(File.expand_path(__dir__)) do
-    `git ls-files -z`.split("\x0").reject { |f| f.match(%r{^(test|spec|features)/}) }
-  end
+  spec.files = Dir["lib/**/*", "CHANGELOG.md", "LICENSE", "README.md"]
   spec.metadata["rubygems_mfa_required"] = "true"
 end
