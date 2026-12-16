@@ -39,10 +39,11 @@ module DefraRuby
       private
 
       def send_request(method:, path:, accept:, payload: nil, params: nil)
+        token = DefraRuby::Padlock::AccessToken.fetch
         headers = {
           accept: accept,
-          authorization: "Bearer #{DefraRuby::Padlock::AccessToken.fetch}",
-          cookies: DefraRuby::Padlock::AccessToken.cookies
+          authorization: "Bearer #{token[:token]}",
+          cookies: token[:cookies]
         }
         headers[:content_type] = :json if payload
         # rest-client takes the query string parameters from the :params header

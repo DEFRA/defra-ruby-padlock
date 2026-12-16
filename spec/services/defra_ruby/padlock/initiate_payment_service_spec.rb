@@ -14,7 +14,7 @@ RSpec.describe DefraRuby::Padlock::InitiatePaymentService do
     end
 
     before do
-      allow(DefraRuby::Padlock::AccessToken).to receive(:fetch).and_return("test-access-token")
+      allow(DefraRuby::Padlock::AccessToken).to receive(:fetch).and_return(token: "test-access-token", cookies: {})
       stub_request(:post, url).to_return(status: 201, body: "")
     end
 
