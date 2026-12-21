@@ -37,7 +37,7 @@ jobs:
       - run: bundle exec rubocop --format progress --format json --out rubocop-result.json
       - run: bundle exec rspec
       - name: Analyze with SonarCloud
-        uses: sonarsource/sonarqube-scan-action@v8.5.1
+        uses: sonarsource/sonarqube-scan-action@v9.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Provided automatically by GitHub
           SONAR_TOKEN: ${{ secrets.RUBY_SONAR_TOKEN }} # Needs to be set in the repo; settings -> secrets
